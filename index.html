@@ -315,7 +315,7 @@
       // УРОВЕНЬ 3: Distance
       level3: {
         title: "Сквозь километры навстречу друг другу",
-        subtitle: "Проведи обоих через запутанный маршрут длинной в месчяц через разные города и страны до точки встречи в центре.",
+        subtitle: "Проведи обоих через запутанный маршрут длинной в месяц через разные города и страны до точки встречи в центре.",
         mazePoints: 80,
         comicCaption: "Глава III · Distance — Ура, глава пройдена, расстояние исчезает, и ты заходишь в комнату в Берлине.",
         comicBonus: 60
@@ -994,7 +994,7 @@
         if (!state.l1MiniGameDone && !isReplay) {
           state.l1MiniGameDone = true;
           state.l1MiniGameScore = roundScore;
-          const earned = Math.max(40, roundScore * GAME_DATA.level1.mmPointsPerCatch);
+          const earned = Math.min(150, Math.max(40, roundScore * GAME_DATA.level1.mmPointsPerCatch));
           addKarma(earned, `Поймано ${roundScore} M&M’s`);
           checkLevel1Completion();
         }
