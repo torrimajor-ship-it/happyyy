@@ -240,10 +240,10 @@
       level1: {
         question: "Какой самый первый вопрос я задала тебе?",
         options: [
-          { text: "Как давно ты делаешь татуировки?", correct: false, points: 25 },
-          { text: "Веришь ли ты в любовь с первого взгляда?", correct: false, points: 25 },
-          { text: "Сколько сексуальных партнёров у тебя было?", correct: true, points: 120 },
-          { text: "Был ли у тебя секс с трансами?", correct: false, points: 25 }
+          { text: "Как давно ты делаешь татуировки?", correct: false, points: 5 },
+          { text: "Веришь ли ты в любовь с первого взгляда?", correct: false, points: 55 },
+          { text: "Сколько сексуальных партнёров у тебя было?", correct: true, points: 50 },
+          { text: "Был ли у тебя секс с трансами?", correct: false, points: 5 }
         ],
         mmDurationSec: 22,
         mmPointsPerCatch: 12,
@@ -317,7 +317,7 @@
         title: "Сквозь километры навстречу друг другу",
         subtitle: "Проведи обоих через запутанный маршрут длинной в месчяц через разные города и страны до точки встречи в центре.",
         mazePoints: 130,
-        comicCaption: "Глава III · Distance — МУра, глава пройдена, расстояние исчезает, и ты заходишь в комнату в Берлине.",
+        comicCaption: "Глава III · Distance — Ура, глава пройдена, расстояние исчезает, и ты заходишь в комнату в Берлине.",
         comicBonus: 60
       },
 
@@ -325,21 +325,22 @@
       level4: {
         timelineTitle: "Восстанови хронологию нашего Берлина (от 1 до 5)",
         photos: [
+          { id: "kitkat", title: "KitKat", order: 5, imgSrc: "IMG_0708.JPG", icon: "🖤" },
           { id: "hostel", title: "Кухня в хостеле", order: 1, imgSrc: "IMG_0710.JPG", icon: "🍳" },
-          { id: "cat_apt", title: "Квартира с котом", order: 2, imgSrc: "IMG_0709.JPG", icon: "🐈‍⬛" },
           { id: "cemetery", title: "Кладбище", order: 3, imgSrc: "IMG_0703.jpg", icon: "🪦" },
-          { id: "red_bar", title: "Красный бар", order: 4, imgSrc: "IMG_0711.JPG", icon: "🍷" },
-          { id: "kitkat", title: "KitKat", order: 5, imgSrc: "IMG_0708.JPG", icon: "🖤" }
+          { id: "cat_apt", title: "Квартира с котом", order: 2, imgSrc: "IMG_0709.JPG", icon: "🐈‍⬛" },
+          { id: "red_bar", title: "Красный бар", order: 4, imgSrc: "IMG_0711.JPG", icon: "🍷" }
+      
         ],
         timelinePoints: 110,
-        question: "Где мы целовались под Kid Cudi?",
+        question: "Где мы целовались в KitKat?",
         options: [
-          { text: "Только у барной стойки", correct: false, points: 25 },
-          { text: "На улице у входа в клуб", correct: false, points: 25 },
-          { text: "В тихом углу на диване", correct: false, points: 25 },
-          { text: "Издеваешься? Мы друг на друга наскакивали везде.", correct: true, points: 110 },
-          { text: "На танцполе ровно один раз", correct: false, points: 25 },
-          { text: "В очереди в гардероб", correct: false, points: 25 }
+          { text: "У барной стойки", correct: false, points: 25 },
+          { text: "Возле бассейна", correct: false, points: 25 },
+          { text: "В дарк руме", correct: false, points: 25 },
+          { text: "На мейн стейдж", correct: false, points: 25 },
+          { text: "На платформе", correct: false, points: 25 },
+          { text: "Издеваешься? Мы друг на друга наскакивали везде.", correct: true, points: 110 }
         ],
         comicCaption: "Глава IV · Berlin — Неон, красный свет, Kid Cudi и абсолютная свобода вдвоём.",
         comicBonus: 60
@@ -351,8 +352,8 @@
         promises: [
           { id: "p1", text: "Заправлять постель, если встал позже", points: 35 },
           { id: "p2", text: "Мыть посуду, если я приготовила еду", points: 35 },
-          { id: "p3", text: "Целовать каждый раз при встрече и перед прощанием", points: 40 },
-          { id: "p4", text: "Удивляться не удивительным вещам (по типу подножки в поезде)", points: 40 }
+          { id: "p3", text: "Целовать каждый раз при встрече и перед прощанием", points: 20 },
+          { id: "p4", text: "Удивляться не удивительным вещам (по типу подножки в поезде)", points: 30 }
         ],
         // 7 секторов колеса фортуны (без дизайна, "Засесть в Аликанте", полный читаемый текст про Европу и пет-вотчинг)
         wheelSectors: [
