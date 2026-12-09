@@ -630,11 +630,11 @@
       root.innerHTML = `
         <section class="tattoo-card rounded-3xl overflow-hidden">
           <!-- Hero Image Slot -->
-          <div class="relative w-full h-56 sm:h-72 bg-[#0b0910] border-b border-[#f4efe6]/10 overflow-hidden">
+          <div class="relative w-full bg-[#0b0910] border-b border-[#f4efe6]/10 overflow-hidden">
             <img
               src="${GAME_DATA.images.welcomeBgSrc}"
               alt="Happy Birthday, Ilya"
-              class="w-full h-full object-cover opacity-85"
+              class="w-full h-full object-contain opacity-85"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
             <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_center,rgba(139,30,63,0.28),#0a080e_75%)]">
