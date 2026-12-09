@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Ilya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #08070b;
+      --bg-charcoal: #110f17;
+      --bg-card: #16131f;
+      --ivory: #f4efe6;
+      --ivory-dim: #b8b0a4;
+      --burgundy: #8b1e3f;
+      --burgundy-bright: #b82954;
+      --purple: #5b2c6f;
+      --purple-bright: #7d3c98;
+      --line-subtle: rgba(244, 239, 230, 0.14);
+      --line-strong: rgba(244, 239, 230, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(139, 30, 63, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 84% 82%, rgba(91, 44, 111, 0.24) 0%, transparent 48%),
+        linear-gradient(180deg, #08070b 0%, #0e0b14 100%);
+    }
+
+    /* Subtle analog zine grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .tattoo-card {
+      background: linear-gradient(165deg, rgba(24, 20, 33, 0.94) 0%, rgba(14, 12, 20, 0.97) 100%);
+      border: 1px solid var(--line-subtle);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      position: relative;
+    }
+
+    .tattoo-frame {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background: rgba(10, 9, 14, 0.85);
+    }
+
+    .tattoo-frame::before,
+    .tattoo-frame::after {
+      content: '✦';
+      position: absolute;
+      font-size: 11px;
+      color: var(--burgundy-bright);
+      line-height: 1;
+    }
+
+    .tattoo-frame::before {
+      top: 6px;
+      left: 8px;
+    }
+
+    .tattoo-frame::after {
+      bottom: 6px;
+      right: 8px;
+    }
+
+    .btn-tattoo-primary {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--purple) 100%);
+      border: 1px solid rgba(244, 239, 230, 0.35);
+      color: var(--ivory);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 24px rgba(139, 30, 63, 0.35);
+    }
+
+    .btn-tattoo-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+      box-shadow: 0 10px 28px rgba(139, 30, 63, 0.5);
+    }
+
+    .btn-tattoo-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-tattoo-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-choice {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line-subtle);
+      color: var(--ivory);
+      transition: all 0.18s ease;
+    }
+
+    .btn-choice:hover:not(:disabled) {
+      background: rgba(139, 30, 63, 0.16);
+      border-color: var(--burgundy-bright);
+      transform: translateX(3px);
+    }
+
+    .btn-choice.is-correct {
+      background: rgba(91, 44, 111, 0.34);
+      border-color: #a569bd;
+      box-shadow: 0 0 18px rgba(125, 60, 152, 0.3);
+    }
+
+    .btn-choice.is-wrong {
+      background: rgba(139, 30, 63, 0.25);
+      border-color: var(--burgundy-bright);
+    }
+
+    .pill-chapter {
+      border: 1px solid var(--line-subtle);
+      background: rgba(17, 15, 23, 0.9);
+      color: var(--ivory-dim);
+      transition: all 0.2s ease;
+    }
+
+    .pill-chapter.active {
+      border-color: var(--burgundy-bright);
+      background: linear-gradient(135deg, rgba(139, 30, 63, 0.3), rgba(91, 44, 111, 0.3));
+      color: var(--ivory);
+    }
+
+    .pill-chapter.done {
+      border-color: rgba(165, 105, 189, 0.45);
+      color: var(--ivory);
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 239, 230, 0.35), rgba(184, 41, 84, 0.65), rgba(244, 239, 230, 0.35), transparent);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0910;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #332940;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8b1e3f] selection:text-[#f4efe6]">
+  <div class="grain-overlay"></div>
+
+  <!-- Persistent Top HUD -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#08070b]/85 border-b border-[#f4efe6]/10">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="hudHomeBtn" type="button" class="text-xs uppercase tracking-[0.2em] text-[#b8b0a4] hover:text-[#f4efe6] transition flex items-center gap-1.5 shrink-0">
+          <span class="text-[#b82954]">✦</span>
+          <span class="hidden sm:inline">Happy Birthday, Ilya</span>
+          <span class="sm:hidden">HBD Ilya</span>
+        </button>
+        <span class="text-[#f4efe6]/20">/</span>
+        <span id="hudLevelName" class="text-xs sm:text-sm font-medium tracking-wider uppercase text-[#f4efe6] truncate">
+          Начало пути
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-3 py-1.5 rounded-full bg-[#16131f] border border-[#b82954]/50 flex items-center gap-2 shadow-inner">
+          <span class="text-[11px] uppercase tracking-widest text-[#b8b0a4]">Карма-поинты</span>
+          <span id="hudKarmaCount" class="text-sm sm:text-base font-bold text-[#f4efe6] tabular-nums">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appRoot" class="max-w-4xl mx-auto px-4 py-6 sm:py-10 pb-20 relative z-10"></main>
+
+  <!-- Floating Toast / Notification Box -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2 w-[92%] max-w-md">
+    <div id="toastInner" class="px-4 py-3 rounded-xl bg-[#1a1526] border border-[#b82954] text-sm text-[#f4efe6] shadow-2xl text-center"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ЕДИНЫЙ КОНФИГ ДАННЫХ И КАРТИНОК (ЗДЕСЬ МОЖНО МЕНЯТЬ ТЕКСТЫ И ПУТИ К ФОТО)
+    // =========================================================================
+    const GAME_DATA = {
+      // Пути к твоим картинкам (положи файлы в папку images/ рядом с index.html или оставь пустым для стильной тату-заглушки)
+      images: {
+        welcomeBgSrc: "images/welcome-hero.jpg",
+        comic1Src: "images/comic-1-beginning.jpg",
+        comic2Src: "images/comic-2-podol.jpg",
+        comic3Src: "images/comic-3-distance-berlin.jpg",
+        comic4Src: "images/comic-4-berlin.jpg",
+        comic5Src: "images/comic-5-future.jpg"
+      },
+
+      chapters: [
+        { id: "beginning", label: "Beginning" },
+        { id: "podol", label: "Podol" },
+        { id: "distance", label: "Distance" },
+        { id: "berlin", label: "Berlin" },
+        { id: "future", label: "Future Plans" }
+      ],
+
+      // УРОВЕНЬ 1: Beginning
+      level1: {
+        question: "Какой самый первый вопрос я задала тебе?",
+        options: [
+          { text: "Как давно ты делаешь татуировки?", correct: false, points: 25 },
+          { text: "Сколько сексуальных партнёров у тебя было?", correct: true, points: 120 },
+          { text: "Какой твой любимый коктейль в баре?", correct: false, points: 25 },
+          { text: "Откуда ты приехал на этот мастер-класс?", correct: false, points: 25 }
+        ],
+        mmDurationSec: 22,
+        mmPointsPerCatch: 12,
+        mmEndQuote: "Время кончилось, а хочется ещё. Как ты говорил — нам всегда будет мало",
+        comicCaption: "Глава I · Beginning — С одного дерзкого вопроса началась наша общая линия.",
+        comicBonus: 60
+      },
+
+      // УРОВЕНЬ 2: Podol
+      level2: {
+        missionTitle: "Задание: Осчастливить свою женщину",
+        steps: [
+          {
+            stepLabel: "Шаг 1 из 3",
+            situation: "Вы поднялись на самый верх, но ваша собственная крыша закрыта на глухой замок. Что делаешь?",
+            choices: [
+              { text: "Вернуться домой", correct: false, feedback: "Так мечту не исполнить — твоя женщина всё ещё ждёт крышу!" },
+              { text: "Пойти погулять", correct: false, feedback: "Прогулка — неплохо, но цель совсем рядом. Не сдавайся!" },
+              { text: "Начать поиск другого входа", correct: true, points: 70, feedback: "Верный настрой! Двигаемся в разведку к соседнему подъезду." }
+            ]
+          },
+          {
+            stepLabel: "Шаг 2 из 3",
+            situation: "Подход ко второму подъезду. Как пробираемся внутрь?",
+            choices: [
+              { text: "Встреча со злым дворником", correct: false, feedback: "Дворник не в духе и никого не пускает. Ищем другой вариант!" },
+              { text: "Сомнения", correct: false, feedback: "Сомнения только тормозят — действуй смелее!" },
+              { text: "Нахождение открытой двери", correct: true, points: 70, feedback: "Удача на стороне смелых! Путь наверх открыт." }
+            ]
+          },
+          {
+            stepLabel: "Шаг 3 из 3",
+            situation: "Вы перед запертой дверью на саму крышу. Финальный рывок!",
+            choices: [
+              { text: "Поискать ключ", correct: false, feedback: "Ключа нигде нет, закат не ждёт!" },
+              { text: "Сдаться", correct: false, feedback: "Ни за что! Остался один решающий шаг." },
+              { text: "Выбить дверь ногой", correct: true, points: 100, feedback: "Дверь поддалась! Задание «Осчастливить свою женщину» выполнено!" }
+            ]
+          }
+        ],
+        // Сбор 5 нужных предметов среди множества разных иконок (без текстовой подсказки списка внизу)
+        itemsTitle: "Собери 5 предметов",
+        itemsPointsEach: 30,
+        allItems: [
+          { id: "balance", name: "Балансборд", icon: "🛹", target: true },
+          { id: "book", name: "Книга", icon: "📖", target: true },
+          { id: "food", name: "Еда", icon: "🍐", target: true },
+          { id: "tea", name: "Чай", icon: "🍵", target: true },
+          { id: "ropes", name: "Верёвки для шибари", icon: "🪢", target: true },
+          { id: "umbrella", name: "Зонт", icon: "☂️", target: false },
+          { id: "hammer", name: "Молоток", icon: "🔨", target: false },
+          { id: "alarm", name: "Будильник", icon: "⏰", target: false },
+          { id: "camera_old", name: "Камера", icon: "📷", target: false },
+          { id: "cactus", name: "Кактус", icon: "🌵", target: false },
+          { id: "headphones", name: "Наушники", icon: "🎧", target: false },
+          { id: "key", name: "Ключ", icon: "🗝️", target: false },
+          { id: "guitar", name: "Гитара", icon: "🎸", target: false },
+          { id: "compass", name: "Компас", icon: "🧭", target: false },
+          { id: "candle", name: "Свеча", icon: "🕯️", target: false },
+          { id: "scissors", name: "Ножницы", icon: "✂️", target: false }
+        ],
+        comicCaption: "Глава II · Podol — Своя крыша над головой, чай, верёвки и наш идеальный вечер.",
+        comicBonus: 60
+      },
+
+      // УРОВЕНЬ 3: Distance
+      level3: {
+        title: "Сквозь километры навстречу друг другу",
+        subtitle: "Проведи обоих через запутанный маршрут до точки встречи в центре.",
+        mazePoints: 130,
+        comicCaption: "Глава III · Distance — Момент, когда расстояние исчезает, и ты заходишь в комнату в Берлине.",
+        comicBonus: 60
+      },
+
+      // УРОВЕНЬ 4: Berlin
+      level4: {
+        timelineTitle: "Восстанови хронологию нашего Берлина (от 1 до 5)",
+        photos: [
+          { id: "hostel", title: "Кухня в хостеле", order: 1, imgSrc: "images/berlin-1-hostel.jpg", icon: "🍳" },
+          { id: "cat_apt", title: "Квартира с котом", order: 2, imgSrc: "images/berlin-2-cat.jpg", icon: "🐈‍⬛" },
+          { id: "cemetery", title: "Кладбище", order: 3, imgSrc: "images/berlin-3-cemetery.jpg", icon: "🪦" },
+          { id: "red_bar", title: "Красный бар", order: 4, imgSrc: "images/berlin-4-redbar.jpg", icon: "🍷" },
+          { id: "kitkat", title: "KitKat", order: 5, imgSrc: "images/berlin-5-kitkat.jpg", icon: "🖤" }
+        ],
+        timelinePoints: 110,
+        question: "Где мы целовались под Kid Cudi?",
+        options: [
+          { text: "Только у барной стойки", correct: false, points: 25 },
+          { text: "На улице у входа в клуб", correct: false, points: 25 },
+          { text: "В тихом углу на диване", correct: false, points: 25 },
+          { text: "Издеваешься? Мы друг на друга наскакивали везде.", correct: true, points: 110 },
+          { text: "На танцполе ровно один раз", correct: false, points: 25 },
+          { text: "В очереди в гардероб", correct: false, points: 25 }
+        ],
+        comicCaption: "Глава IV · Berlin — Неон, красный свет, Kid Cudi и абсолютная свобода вдвоём.",
+        comicBonus: 60
+      },
+
+      // УРОВЕНЬ 5: Future Plans
+      level5: {
+        promisesNote: "Дополнительно на выбор: если хочешь добавить себе карма-поинтов, можешь дать здесь некоторые обещания",
+        promises: [
+          { id: "p1", text: "Заправлять постель, если встал позже", points: 35 },
+          { id: "p2", text: "Мыть посуду, если я приготовила еду", points: 35 },
+          { id: "p3", text: "Целовать каждый раз при встрече и перед прощанием", points: 40 },
+          { id: "p4", text: "Удивляться не удивительным вещам (по типу подножки в поезде)", points: 40 }
+        ],
+        // 7 секторов колеса фортуны (без дизайна, "Засесть в Аликанте", полный читаемый текст про Европу и пет-вотчинг)
+        wheelSectors: [
+          { shortLabel: "Дананг", fullLabel: "Дананг", points: 90, color: "#6e1732" },
+          { shortLabel: "Греция", fullLabel: "Греция", points: 85, color: "#3d1d4d" },
+          { shortLabel: "Ирландия / тату-студия", fullLabel: "Ирландия / тату-студия", points: 95, color: "#8b1e3f" },
+          {
+            shortLabel: "Европа: пет-вотчинг и видео в городах",
+            fullLabel: "Кататься по Европе по пет-вотчингу и снимать видео в разных городах",
+            points: 140,
+            color: "#5b2c6f"
+          },
+          { shortLabel: "Засесть в Аликанте", fullLabel: "Засесть в Аликанте", points: 90, color: "#4a1528" },
+          { shortLabel: "Гранада на Новый год", fullLabel: "Гранада на Новый год", points: 95, color: "#2d1638" },
+          { shortLabel: "Бали / твоя вилла", fullLabel: "Бали / твоя вилла", points: 100, color: "#781c38" }
+        ],
+        comicCaption: "Глава V · Future Plans — Впереди ещё десятки городов, историй и наших общих точек на карте.",
+        comicBonus: 60
+      },
+
+      // МАГАЗИН ПОДАРКОВ (SHOP)
+      shop: {
+        categories: [
+          { id: "all", label: "Все лоты" },
+          { id: "main", label: "Главные награды" },
+          { id: "material", label: "Материальные подарки" },
+          { id: "coupons", label: "Чувственные купоны" }
+        ],
+        items: [
+          {
+            id: "danang_ticket",
+            category: "main",
+            title: "Билет в Дананг",
+            desc: "Билет навстречу океану, солнцу и новым приключениям.",
+            price: 900,
+            badge: "Главный лот"
+          },
+          {
+            id: "dji_osmo",
+            category: "main",
+            title: "Камера DJI Osmo Pocket",
+            desc: "Компактная камера для съёмки наших путешествий и видео в разных городах.",
+            price: 900,
+            badge: "Главный лот"
+          },
+          {
+            id: "dr_martens",
+            category: "material",
+            title: "Обувь Dr. Martens",
+            desc: "Классическая пара с характером на долгие километры.",
+            price: 380,
+            badge: "Стиль"
+          },
+          {
+            id: "perfume",
+            category: "material",
+            title: "Нишевый парфюм",
+            desc: "Аромат, который будет напоминать о наших вечерах.",
+            price: 260,
+            badge: "Аромат"
+          },
+          {
+            id: "urban_outfitters",
+            category: "material",
+            title: "Шоппинг в Urban Outfitters",
+            desc: "Выбор вещей и деталей под твоё настроение.",
+            price: 300,
+            badge: "Гардероб"
+          },
+          {
+            id: "silver_jewelry",
+            category: "material",
+            title: "Серебряные украшения",
+            desc: "Акцентное серебро в тату-эстетике.",
+            price: 220,
+            badge: "Аксессуар"
+          },
+          {
+            id: "bali_custom",
+            category: "material",
+            title: "Кастомные изделия с Бали",
+            desc: "Авторские вещи с островным вайбом.",
+            price: 250,
+            badge: "Спецзаказ"
+          },
+          {
+            id: "shibari_session",
+            category: "coupons",
+            title: "Шибари-сессия",
+            desc: "Красивый, медленный и чувственный вечер с верёвками.",
+            price: 30,
+            badge: "Купон"
+          },
+          {
+            id: "oil_massage",
+            category: "coupons",
+            title: "Массаж с тёплым маслом",
+            desc: "Полное расслабление от кончиков пальцев до плеч.",
+            price: 25,
+            badge: "Купон"
+          },
+          {
+            id: "dinner_coupon",
+            category: "coupons",
+            title: "Купон на особенный ужин",
+            desc: "Любимые блюда, свечи и вечер только для двоих.",
+            price: 25,
+            badge: "Купон"
+          },
+          {
+            id: "breakfast_bed",
+            category: "coupons",
+            title: "Завтрак в постель",
+            desc: "Утренний кофе и вкусный завтрак без необходимости вставать.",
+            price: 15,
+            badge: "Купон"
+          },
+          {
+            id: "night_wish",
+            category: "coupons",
+            title: "Купон на любое ночное желание",
+            desc: "Активируется в любой момент без лишних вопросов.",
+            price: 30,
+            badge: "Купон"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // СОСТОЯНИЕ ИГРЫ
+    // =========================================================================
+    const state = {
+      screen: "welcome", // welcome | level1 | level2 | level3 | level4 | level5 | shop
+      karma: 0,
+      completedLevels: new Set(),
+
+      // Level 1 state
+      l1Answered: false,
+      l1SelectedIdx: null,
+      l1MiniGameDone: false,
+      l1MiniGameScore: 0,
+
+      // Level 2 state
+      l2StepIndex: 0,
+      l2StepMessage: "",
+      l2StepsDone: false,
+      l2FoundIds: new Set(),
+      l2WrongClicks: new Set(),
+      l2ItemsDone: false,
+
+      // Level 3 state
+      l3MazeDone: false,
+
+      // Level 4 state
+      l4OrderSelection: [], // array of photo ids in chosen 1..5 order
+      l4TimelineDone: false,
+      l4QuestionAnswered: false,
+      l4SelectedIdx: null,
+
+      // Level 5 state
+      l5PromisesChecked: new Set(),
+      l5WheelSpun: false,
+      l5WheelResult: null,
+      l5WheelAngle: 0,
+
+      // Shop state
+      shopFilter: "all",
+      cart: [],
+      certificateIssued: false
+    };
+
+    let activeCleanup = null;
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const inner = document.getElementById("toastInner");
+      if (!box || !inner) return;
+      inner.textContent = msg;
+      box.classList.remove("opacity-0", "translate-y-2");
+      box.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-2");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    function addKarma(amount, label = "") {
+      if (!amount) return;
+      state.karma += amount;
+      updateHud();
+      if (label) {
+        showToast(`${label} (+${amount} КП)`);
+      }
+    }
+
+    function updateHud() {
+      const countEl = document.getElementById("hudKarmaCount");
+      const nameEl = document.getElementById("hudLevelName");
+      if (countEl) countEl.textContent = state.karma;
+
+      const names = {
+        welcome: "Пролог",
+        level1: "01 · Beginning",
+        level2: "02 · Podol",
+        level3: "03 · Distance",
+        level4: "04 · Berlin",
+        level5: "05 · Future Plans",
+        shop: "Shop · Награды"
+      };
+      if (nameEl) nameEl.textContent = names[state.screen] || "";
+    }
+
+    function navigate(screenName) {
+      if (typeof activeCleanup === "function") {
+        activeCleanup();
+        activeCleanup = null;
+      }
+      state.screen = screenName;
+      updateHud();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    // Вспомогательный рендер комикс-слота с поддержкой кастомной картинки и тату-заглушки
+    function renderComicPanel(imgSrc, caption, chapterTag) {
+      return `
+        <div class="tattoo-frame rounded-2xl p-4 sm:p-5 mt-6">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#b8b0a4] mb-3">
+            <span>Комикс-кадр · ${chapterTag}</span>
+            <span class="text-[#b82954]">✦ Ink Memory</span>
+          </div>
+          <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-xl overflow-hidden bg-[#0b0910] border border-[#f4efe6]/15 flex items-center justify-center">
+            <img
+              src="${imgSrc}"
+              alt="${caption}"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#161220] via-[#0d0b12] to-[#1e101c]">
+              <svg class="w-12 h-12 text-[#b82954] mb-2 opacity-85" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M32 6 L37 25 L56 32 L37 39 L32 58 L27 39 L8 32 L27 25 Z"/>
+                <circle cx="32" cy="32" r="6"/>
+              </svg>
+              <p class="font-display italic text-lg text-[#f4efe6]/90">Слот для иллюстрации (${imgSrc})</p>
+              <p class="text-xs text-[#b8b0a4] mt-1">Подставь свой файл в папку images/ — он появится в этой рамке</p>
+            </div>
+          </div>
+          <p class="mt-3 text-sm sm:text-base font-display italic text-[#f4efe6]/90 text-center">
+            «${caption}»
+          </p>
+        </div>
+      `;
+    }
+
+    // Рендер навигационной полосы глав сверху экрана уровня
+    function renderChapterBar(currentId) {
+      return `
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+          ${GAME_DATA.chapters.map((ch, i) => {
+            const isActive = ch.id === currentId;
+            const isDone = state.completedLevels.has(ch.id);
+            return `
+              <span class="pill-chapter px-3 py-1 rounded-full text-xs tracking-wider uppercase ${isActive ? "active" : ""} ${isDone ? "done" : ""}">
+                ${i + 1}. ${ch.label} ${isDone ? "✓" : ""}
+              </span>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 0: WELCOME
+    // =========================================================================
+    function renderWelcome(root) {
+      root.innerHTML = `
+        <section class="tattoo-card rounded-3xl overflow-hidden">
+          <!-- Hero Image Slot -->
+          <div class="relative w-full h-56 sm:h-72 bg-[#0b0910] border-b border-[#f4efe6]/10 overflow-hidden">
+            <img
+              src="${GAME_DATA.images.welcomeBgSrc}"
+              alt="Happy Birthday, Ilya"
+              class="w-full h-full object-cover opacity-85"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_center,rgba(139,30,63,0.28),#0a080e_75%)]">
+              <svg class="w-20 h-20 text-[#f4efe6]/80 mb-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="50" cy="50" r="38" stroke-dasharray="3 3" />
+                <path d="M50 10 L56 44 L90 50 L56 56 L50 90 L44 56 L10 50 L44 44 Z" stroke="#b82954" />
+                <path d="M28 28 L72 72 M72 28 L28 72" stroke="rgba(244,239,230,0.25)" />
+              </svg>
+              <span class="text-[11px] uppercase tracking-[0.25em] text-[#b8b0a4]">${GAME_DATA.images.welcomeBgSrc}</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#16131f] via-[#16131f]/35 to-transparent"></div>
+          </div>
+
+          <div class="p-6 sm:p-10 text-center -mt-10 relative z-10">
+            <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-[#b82954] mb-3">
+              <span>✦</span>
+              <span>Interactive Zine</span>
+              <span>✦</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#f4efe6] mb-4">
+              Happy Birthday, Ilya
+            </h1>
+
+            <div class="ornament-line max-w-md mx-auto my-5"></div>
+
+            <p class="max-w-xl mx-auto text-sm sm:text-base text-[#b8b0a4] leading-relaxed mb-7">
+              Пять глав нашей истории — от самого первого вопроса до общих планов на будущее.
+              Проходи испытания, собирай <span class="text-[#f4efe6] font-medium">карма-поинты</span> за каждый шаг
+              и в финале обменяй их на реальные подарки и особенные купоны в секретном магазине.
+            </p>
+
+            <!-- Clean Chapter Pills (ONLY titles, no descriptions) -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+              ${GAME_DATA.chapters.map((ch, idx) => `
+                <div class="px-4 py-2 rounded-full bg-[#0e0c14] border border-[#f4efe6]/15 text-xs sm:text-sm tracking-wider uppercase text-[#f4efe6] flex items-center gap-2">
+                  <span class="text-[#b82954] font-semibold">0${idx + 1}</span>
+                  <span>${ch.label}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <button id="startJourneyBtn" type="button" class="btn-tattoo-primary px-8 py-4 rounded-2xl text-base font-semibold tracking-wide w-full sm:w-auto">
+              Начать путешествие →
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("startJourneyBtn").addEventListener("click", () => {
+        navigate("level1");
+      });
+    }
+
+    // =========================================================================
+    // SCREEN 1: BEGINNING (Question + Catch M&M's with Movable Mouth)
+    // =========================================================================
+    function renderLevel1(root) {
+      const data = GAME_DATA.level1;
+
+      root.innerHTML = `
+        ${renderChapterBar("beginning")}
+        <section class="tattoo-card rounded-3xl p-5 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#b82954]">Глава I</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Beginning</h2>
+          </div>
+
+          <!-- Part 1: First Question (No point hints on buttons) -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6 mb-6">
+            <p class="text-base sm:text-lg font-medium text-[#f4efe6] mb-4">
+              ${data.question}
+            </p>
+            <div class="grid grid-cols-1 gap-3" id="l1Options">
+              ${data.options.map((opt, idx) => {
+                let extraClass = "";
+                if (state.l1Answered) {
+                  if (opt.correct) extraClass = "is-correct";
+                  else if (state.l1SelectedIdx === idx) extraClass = "is-wrong";
+                }
+                return `
+                  <button
+                    type="button"
+                    data-idx="${idx}"
+                    ${state.l1Answered ? "disabled" : ""}
+                    class="btn-choice ${extraClass} w-full text-left px-4 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-between gap-3"
+                  >
+                    <span>${opt.text}</span>
+                    ${state.l1Answered && opt.correct ? '<span class="text-xs uppercase tracking-wider text-[#d2b4de] shrink-0">В точку ✦</span>' : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Part 2: Catch M&M's with Mouth Mini-game -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display text-2xl font-semibold text-[#f4efe6]">Поймай M&amp;M’s</h3>
+              <div class="flex items-center gap-3 text-xs sm:text-sm">
+                <span class="px-2.5 py-1 rounded-lg bg-[#0b0910] border border-[#f4efe6]/15">
+                  Время: <strong id="mmTimer" class="text-[#b82954] tabular-nums">${data.mmDurationSec}</strong>с
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#0b0910] border border-[#f4efe6]/15">
+                  Поймано: <strong id="mmScore" class="text-[#f4efe6] tabular-nums">${state.l1MiniGameScore}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="relative w-full rounded-xl overflow-hidden border border-[#f4efe6]/15 bg-[#09080d]" style="height: 310px;">
+              <canvas id="mmCanvas" class="w-full h-full block touch-none"></canvas>
+
+              <!-- Start / End Overlay -->
+              <div id="mmOverlay" class="absolute inset-0 bg-[#08070b]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center ${state.l1MiniGameDone ? "" : ""}">
+                ${state.l1MiniGameDone ? `
+                  <span class="text-xs uppercase tracking-[0.22em] text-[#b82954] mb-2">Финал раунда</span>
+                  <p class="font-display italic text-xl sm:text-2xl text-[#f4efe6] max-w-md mb-4">
+                    «${data.mmEndQuote}»
+                  </p>
+                  <button id="mmReplayBtn" type="button" class="px-4 py-2 rounded-xl border border-[#f4efe6]/25 text-xs uppercase tracking-wider text-[#b8b0a4] hover:text-[#f4efe6]">
+                    Сыграть ещё раз (для души)
+                  </button>
+                ` : `
+                  <p class="text-sm text-[#b8b0a4] max-w-sm mb-4">
+                    Двигай рот влево и вправо (стрелками или пальцем/мышкой по полю) и лови падающие M&amp;M’s.
+                  </p>
+                  <button id="mmStartBtn" type="button" class="btn-tattoo-primary px-6 py-3 rounded-xl text-sm font-semibold">
+                    Запустить M&amp;M’s
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          ${(state.l1Answered && state.l1MiniGameDone) ? `
+            ${renderComicPanel(GAME_DATA.images.comic1Src, data.comicCaption, "Beginning")}
+            <div class="mt-6 flex justify-end">
+              <button id="toLevel2Btn" type="button" class="btn-tattoo-primary px-7 py-3.5 rounded-xl font-semibold w-full sm:w-auto">
+                Дальше: Podol →
+              </button>
+            </div>
+          ` : `
+            <p class="text-center text-xs text-[#b8b0a4] mt-5">
+              Ответь на вопрос и заверши раунд M&amp;M’s, чтобы открыть комикс-кадр главы.
+            </p>
+          `}
+        </section>
+      `;
+
+      // Bind question choices
+      document.querySelectorAll("#l1Options button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.l1Answered) return;
+          const idx = Number(btn.dataset.idx);
+          const opt = data.options[idx];
+          state.l1Answered = true;
+          state.l1SelectedIdx = idx;
+          addKarma(opt.points, opt.correct ? "Точное попадание!" : "Засчитано");
+          checkLevel1Completion();
+          render();
+        });
+      });
+
+      // Setup M&M's Canvas Game
+      setupMandMGame();
+
+      const nextBtn = document.getElementById("toLevel2Btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => navigate("level2"));
+      }
+    }
+
+    function checkLevel1Completion() {
+      if (state.l1Answered && state.l1MiniGameDone && !state.completedLevels.has("beginning")) {
+        state.completedLevels.add("beginning");
+        addKarma(GAME_DATA.level1.comicBonus, "Бонус главы Beginning");
+      }
+    }
+
+    function setupMandMGame() {
+      const canvas = document.getElementById("mmCanvas");
+      const overlay = document.getElementById("mmOverlay");
+      const startBtn = document.getElementById("mmStartBtn");
+      const replayBtn = document.getElementById("mmReplayBtn");
+      const timerEl = document.getElementById("mmTimer");
+      const scoreEl = document.getElementById("mmScore");
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      let animId = null;
+      let timerInterval = null;
+      let running = false;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const mouth = {
+        x: canvas.width / 2,
+        width: 78,
+        height: 36,
+        vx: 0
+      };
+
+      const candies = [];
+      const colors = ["#b82954", "#7d3c98", "#d4ac0d", "#2e86c1", "#28b463", "#e67e22"];
+      let timeLeft = GAME_DATA.level1.mmDurationSec;
+      let roundScore = 0;
+      let spawnCooldown = 0;
+
+      function spawnCandy() {
+        candies.push({
+          x: 24 + Math.random() * (canvas.width - 48),
+          y: -16,
+          r: 13,
+          vy: 2.3 + Math.random() * 2.1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI
+        });
+      }
+
+      function drawMouth() {
+        const y = canvas.height - 34;
+        const x = mouth.x;
+        const w = mouth.width;
+        const h = mouth.height;
+
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Outer lips (deep burgundy)
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, -4);
+        ctx.quadraticCurveTo(-w / 4, -h * 0.65, 0, -h * 0.35);
+        ctx.quadraticCurveTo(w / 4, -h * 0.65, w / 2, -4);
+        ctx.quadraticCurveTo(w / 3, h * 0.72, 0, h * 0.72);
+        ctx.quadraticCurveTo(-w / 3, h * 0.72, -w / 2, -4);
+        ctx.closePath();
+        ctx.fillStyle = "#9b1d42";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#f4efe6";
+        ctx.stroke();
+
+        // Open mouth cavity
+        ctx.beginPath();
+        ctx.ellipse(0, 2, w * 0.36, h * 0.36, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#16070d";
+        ctx.fill();
+
+        // Subtle teeth highlight
+        ctx.beginPath();
+        ctx.arc(0, -3, w * 0.25, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.strokeStyle = "rgba(244, 239, 230, 0.75)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawCandy(c) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, c.r, c.r * 0.82, 0, 0, Math.PI * 2);
+        ctx.fillStyle = c.color;
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(244,239,230,0.4)";
+        ctx.stroke();
+
+        ctx.fillStyle = "#f4efe6";
+        ctx.font = "bold 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("m", 0, 0.5);
+        ctx.restore();
+      }
+
+      function loop() {
+        if (!running) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Move mouth via keyboard
+        mouth.x += mouth.vx;
+        const halfW = mouth.width / 2 + 6;
+        if (mouth.x < halfW) mouth.x = halfW;
+        if (mouth.x > canvas.width - halfW) mouth.x = canvas.width - halfW;
+
+        spawnCooldown--;
+        if (spawnCooldown <= 0) {
+          spawnCandy();
+          spawnCooldown = 26;
+        }
+
+        const catchY = canvas.height - 34;
+
+        for (let i = candies.length - 1; i >= 0; i--) {
+          const c = candies[i];
+          c.y += c.vy;
+          c.rot += 0.02;
+
+          // Check catch inside mouth
+          if (
+            Math.abs(c.y - catchY) < 22 &&
+            Math.abs(c.x - mouth.x) < mouth.width * 0.44
+          ) {
+            candies.splice(i, 1);
+            roundScore++;
+            if (scoreEl) scoreEl.textContent = roundScore;
+            continue;
+          }
+
+          if (c.y > canvas.height + 20) {
+            candies.splice(i, 1);
+            continue;
+          }
+
+          drawCandy(c);
+        }
+
+        drawMouth();
+        animId = requestAnimationFrame(loop);
+      }
+
+      function startRound(isReplay = false) {
+        if (overlay) overlay.style.display = "none";
+        candies.length = 0;
+        timeLeft = GAME_DATA.level1.mmDurationSec;
+        roundScore = 0;
+        if (timerEl) timerEl.textContent = timeLeft;
+        if (scoreEl) scoreEl.textContent = "0";
+        mouth.x = canvas.width / 2;
+        running = true;
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          if (timerEl) timerEl.textContent = Math.max(0, timeLeft);
+          if (timeLeft <= 0) {
+            endRound(isReplay);
+          }
+        }, 1000);
+
+        loop();
+      }
+
+      function endRound(isReplay) {
+        running = false;
+        clearInterval(timerInterval);
+        cancelAnimationFrame(animId);
+
+        if (!state.l1MiniGameDone && !isReplay) {
+          state.l1MiniGameDone = true;
+          state.l1MiniGameScore = roundScore;
+          const earned = Math.max(40, roundScore * GAME_DATA.level1.mmPointsPerCatch);
+          addKarma(earned, `Поймано ${roundScore} M&M’s`);
+          checkLevel1Completion();
+        }
+        render();
+      }
+
+      // Keyboard controls
+      function onKeyDown(e) {
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") mouth.vx = -6.5;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") mouth.vx = 6.5;
+      }
+      function onKeyUp(e) {
+        if (["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(e.key)) {
+          mouth.vx = 0;
+        }
+      }
+
+      // Pointer / Touch drag controls
+      function updateMouthFromPointer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        const halfW = mouth.width / 2 + 6;
+        mouth.x = Math.max(halfW, Math.min(canvas.width - halfW, relX));
+      }
+
+      function onPointerMove(e) {
+        if (!running) return;
+        updateMouthFromPointer(e.clientX);
+      }
+
+      function onTouchMove(e) {
+        if (!running || !e.touches[0]) return;
+        e.preventDefault();
+        updateMouthFromPointer(e.touches[0].clientX);
+      }
+
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+      canvas.addEventListener("pointermove", onPointerMove);
+      canvas.addEventListener("touchmove", onTouchMove, { passive: false });
+
+      if (startBtn) startBtn.addEventListener("click", () => startRound(false));
+      if (replayBtn) replayBtn.addEventListener("click", () => startRound(true));
+
+      activeCleanup = () => {
+        running = false;
+        clearInterval(timerInterval);
+        cancelAnimationFrame(animId);
+        window.removeEventListener("resize", resizeCanvas);
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keyup", onKeyUp);
+        canvas.removeEventListener("pointermove", onPointerMove);
+        canvas.removeEventListener("touchmove", onTouchMove);
+      };
+    }
+
+    // =========================================================================
+    // SCREEN 2: PODOL (3-step rooftop storming + Collect 5 items among many)
+    // =========================================================================
+    function renderLevel2(root) {
+      const data = GAME_DATA.level2;
+      const currentStep = data.steps[state.l2StepIndex];
+
+      root.innerHTML = `
+        ${renderChapterBar("podol")}
+        <section class="tattoo-card rounded-3xl p-5 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#b82954]">Глава II</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Podol</h2>
+            <div class="inline-block mt-3 px-4 py-1.5 rounded-full bg-[#8b1e3f]/25 border border-[#b82954]/60 text-xs sm:text-sm font-medium text-[#f4efe6]">
+              ✦ ${data.missionTitle}
+            </div>
+          </div>
+
+          <!-- Part 1: 3-Step Rooftop Storming (NO point hints on buttons) -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6 mb-6">
+            ${state.l2StepsDone ? `
+              <div class="text-center py-3">
+                <span class="text-xs uppercase tracking-[0.22em] text-[#a569bd]">Миссия выполнена</span>
+                <h3 class="font-display text-2xl font-bold text-[#f4efe6] mt-1">
+                  Дверь выбита ногой — крыша наша!
+                </h3>
+              </div>
+            ` : `
+              <div class="flex items-center justify-between text-xs uppercase tracking-widest text-[#b8b0a4] mb-2">
+                <span>Штурм крыши</span>
+                <span class="text-[#b82954]">${currentStep.stepLabel}</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-[#f4efe6] mb-4">
+                ${currentStep.situation}
+              </p>
+              <div class="grid grid-cols-1 gap-3" id="l2StepChoices">
+                ${currentStep.choices.map((ch, idx) => `
+                  <button
+                    type="button"
+                    data-idx="${idx}"
+                    class="btn-choice w-full text-left px-4 py-3.5 rounded-xl text-sm sm:text-base"
+                  >
+                    ${ch.text}
+                  </button>
+                `).join("")}
+              </div>
+              ${state.l2StepMessage ? `
+                <p class="mt-3 text-sm text-[#e5989b] bg-[#8b1e3f]/20 border border-[#b82954]/40 rounded-xl px-4 py-2.5">
+                  ${state.l2StepMessage}
+                </p>
+              ` : ""}
+            `}
+          </div>
+
+          <!-- Part 2: Collect 5 Items (Many scattered icons, NO text list underneath) -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="font-display text-2xl font-semibold text-[#f4efe6]">
+                ${data.itemsTitle}
+              </h3>
+              <span class="px-3 py-1 rounded-full bg-[#0b0910] border border-[#f4efe6]/15 text-xs sm:text-sm font-semibold">
+                Найдено: <span class="text-[#b82954]">${state.l2FoundIds.size}</span> / 5
+              </span>
+            </div>
+
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5" id="l2ItemsGrid">
+              ${data.allItems.map((item) => {
+                const isFound = state.l2FoundIds.has(item.id);
+                const isWrong = state.l2WrongClicks.has(item.id);
+                let cls = "bg-[#0e0c14] border-[#f4efe6]/15 hover:border-[#b82954]";
+                if (isFound) cls = "bg-[#5b2c6f]/40 border-[#a569bd] scale-95";
+                else if (isWrong) cls = "bg-[#8b1e3f]/20 border-[#b82954]/50 opacity-50";
+
+                return `
+                  <button
+                    type="button"
+                    data-item-id="${item.id}"
+                    ${isFound || state.l2ItemsDone ? "disabled" : ""}
+                    aria-label="Предмет"
+                    class="aspect-square rounded-2xl border ${cls} flex items-center justify-center text-2xl sm:text-3xl transition-all duration-150 active:scale-90"
+                  >
+                    <span>${item.icon}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          ${(state.l2StepsDone && state.l2ItemsDone) ? `
+            ${renderComicPanel(GAME_DATA.images.comic2Src, data.comicCaption, "Podol")}
+            <div class="mt-6 flex justify-end">
+              <button id="toLevel3Btn" type="button" class="btn-tattoo-primary px-7 py-3.5 rounded-xl font-semibold w-full sm:w-auto">
+                Дальше: Distance →
+              </button>
+            </div>
+          ` : `
+            <p class="text-center text-xs text-[#b8b0a4] mt-5">
+              Проберись на крышу и найди все 5 нужных предметов среди вещей, чтобы открыть комикс-кадр.
+            </p>
+          `}
+        </section>
+      `;
+
+      // Bind Step choices
+      document.querySelectorAll("#l2StepChoices button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const ch = currentStep.choices[idx];
+          if (ch.correct) {
+            state.l2StepMessage = "";
+            addKarma(ch.points, ch.feedback);
+            if (state.l2StepIndex < data.steps.length - 1) {
+              state.l2StepIndex++;
+            } else {
+              state.l2StepsDone = true;
+              checkLevel2Completion();
+            }
+          } else {
+            state.l2StepMessage = ch.feedback;
+          }
+          render();
+        });
+      });
+
+      // Bind Item grid clicks
+      document.querySelectorAll("#l2ItemsGrid button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.itemId;
+          const item = data.allItems.find((x) => x.id === id);
+          if (!item || state.l2FoundIds.has(id)) return;
+
+          if (item.target) {
+            state.l2FoundIds.add(id);
+            addKarma(data.itemsPointsEach, `Найдено: ${item.name}`);
+            if (state.l2FoundIds.size === 5) {
+              state.l2ItemsDone = true;
+              checkLevel2Completion();
+            }
+          } else {
+            state.l2WrongClicks.add(id);
+            showToast("Не то, ищи вещи для нашего вечера!");
+          }
+          render();
+        });
+      });
+
+      const nextBtn = document.getElementById("toLevel3Btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => navigate("level3"));
+      }
+    }
+
+    function checkLevel2Completion() {
+      if (state.l2StepsDone && state.l2ItemsDone && !state.completedLevels.has("podol")) {
+        state.completedLevels.add("podol");
+        addKarma(GAME_DATA.level2.comicBonus, "Бонус главы Podol");
+      }
+    }
+
+    // =========================================================================
+    // SCREEN 3: DISTANCE (Complex Multi-Branching Maze -> Meeting in Berlin)
+    // =========================================================================
+    function renderLevel3(root) {
+      const data = GAME_DATA.level3;
+
+      root.innerHTML = `
+        ${renderChapterBar("distance")}
+        <section class="tattoo-card rounded-3xl p-5 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#b82954]">Глава III</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Distance</h2>
+            <p class="text-sm text-[#b8b0a4] mt-1">${data.subtitle}</p>
+          </div>
+
+          <div class="tattoo-frame rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#b8b0a4] mb-3">
+              <span class="flex items-center gap-1.5">
+                <span class="inline-block w-3 h-3 rounded-full bg-[#b82954]"></span> Илья (Старт сверху слева)
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="inline-block w-3 h-3 rounded-full bg-[#9b59b6]"></span> Ты (Старт снизу справа)
+              </span>
+            </div>
+
+            <div class="w-full max-w-md mx-auto aspect-square rounded-xl overflow-hidden border border-[#f4efe6]/20 bg-[#09080d]">
+              <canvas id="mazeCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- On-Screen Touch D-Pad Controls -->
+            <div class="mt-5 flex flex-col items-center select-none">
+              <button type="button" data-dir="up" class="maze-pad w-14 h-12 rounded-xl bg-[#16131f] border border-[#f4efe6]/20 active:bg-[#8b1e3f] text-lg font-bold">↑</button>
+              <div class="flex items-center gap-2 my-2">
+                <button type="button" data-dir="left" class="maze-pad w-14 h-12 rounded-xl bg-[#16131f] border border-[#f4efe6]/20 active:bg-[#8b1e3f] text-lg font-bold">←</button>
+                <button type="button" data-dir="down" class="maze-pad w-14 h-12 rounded-xl bg-[#16131f] border border-[#f4efe6]/20 active:bg-[#8b1e3f] text-lg font-bold">↓</button>
+                <button type="button" data-dir="right" class="maze-pad w-14 h-12 rounded-xl bg-[#16131f] border border-[#f4efe6]/20 active:bg-[#8b1e3f] text-lg font-bold">→</button>
+              </div>
+              <span class="text-[11px] text-[#b8b0a4]">Управление: стрелки клавиатуры или кнопки выше (оба идут навстречу)</span>
+            </div>
+          </div>
+
+          ${state.l3MazeDone ? `
+            ${renderComicPanel(GAME_DATA.images.comic3Src, data.comicCaption, "Distance → Berlin")}
+            <div class="mt-6 flex justify-end">
+              <button id="toLevel4Btn" type="button" class="btn-tattoo-primary px-7 py-3.5 rounded-xl font-semibold w-full sm:w-auto">
+                Дальше: Berlin →
+              </button>
+            </div>
+          ` : ""}
+        </section>
+      `;
+
+      setupComplexMaze();
+
+      const nextBtn = document.getElementById("toLevel4Btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => navigate("level4"));
+      }
+    }
+
+    function setupComplexMaze() {
+      const canvas = document.getElementById("mazeCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      // 13x13 symmetric multi-branching maze with dead-ends so both players mirror-navigate toward the center (6,6)
+      // 1 = wall, 0 = path
+      const grid = [
+        [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+        [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+        [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0],
+        [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0],
+        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0],
+        [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+        [0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
+        [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+        [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0],
+        [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
+        [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+      ];
+
+      const size = grid.length;
+      const p1 = state.l3MazeDone ? { r: 6, c: 6 } : { r: 0, c: 0 };
+      const p2 = state.l3MazeDone ? { r: 6, c: 6 } : { r: size - 1, c: size - 1 };
+
+      function drawMaze() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        const cell = canvas.width / size;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const x = c * cell;
+            const y = r * cell;
+            if (grid[r][c] === 1) {
+              ctx.fillStyle = "#1b1626";
+              ctx.fillRect(x, y, cell, cell);
+              ctx.strokeStyle = "rgba(244, 239, 230, 0.08)";
+              ctx.strokeRect(x + 0.5, y + 0.5, cell - 1, cell - 1);
+            } else {
+              ctx.fillStyle = "#0a090f";
+              ctx.fillRect(x, y, cell, cell);
+            }
+          }
+        }
+
+        // Center meeting heart/star marker
+        const cx = 6 * cell + cell / 2;
+        const cy = 6 * cell + cell / 2;
+        ctx.fillStyle = "rgba(184, 41, 84, 0.25)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, cell * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#f4efe6";
+        ctx.font = `${Math.floor(cell * 0.55)}px serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("✦", cx, cy);
+
+        // Player 1 (Burgundy)
+        ctx.beginPath();
+        ctx.arc(p1.c * cell + cell / 2, p1.r * cell + cell / 2, cell * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = "#b82954";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#f4efe6";
+        ctx.stroke();
+
+        // Player 2 (Purple)
+        ctx.beginPath();
+        ctx.arc(p2.c * cell + cell / 2, p2.r * cell + cell / 2, cell * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = "#8e44ad";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#f4efe6";
+        ctx.stroke();
+      }
+
+      function canMove(r, c) {
+        return r >= 0 && r < size && c >= 0 && c < size && grid[r][c] === 0;
+      }
+
+      function step(dir) {
+        if (state.l3MazeDone) return;
+        const deltas = {
+          up: [-1, 0],
+          down: [1, 0],
+          left: [0, -1],
+          right: [0, 1]
+        };
+        const d = deltas[dir];
+        if (!d) return;
+
+        // Player 1 moves in input direction; Player 2 mirrors toward center
+        const nr1 = p1.r + d[0];
+        const nc1 = p1.c + d[1];
+        if (canMove(nr1, nc1)) {
+          p1.r = nr1;
+          p1.c = nc1;
+        }
+
+        const nr2 = p2.r - d[0];
+        const nc2 = p2.c - d[1];
+        if (canMove(nr2, nc2)) {
+          p2.r = nr2;
+          p2.c = nc2;
+        }
+
+        drawMaze();
+
+        // Check if met (same cell or adjacent)
+        const dist = Math.abs(p1.r - p2.r) + Math.abs(p1.c - p2.c);
+        if (dist <= 1) {
+          state.l3MazeDone = true;
+          if (!state.completedLevels.has("distance")) {
+            state.completedLevels.add("distance");
+            addKarma(GAME_DATA.level3.mazePoints + GAME_DATA.level3.comicBonus, "Вы встретились в Берлине!");
+          }
+          render();
+        }
+      }
+
+      function onKey(e) {
+        const map = {
+          ArrowUp: "up",
+          ArrowDown: "down",
+          ArrowLeft: "left",
+          ArrowRight: "right",
+          w: "up",
+          s: "down",
+          a: "left",
+          d: "right"
+        };
+        if (map[e.key]) {
+          e.preventDefault();
+          step(map[e.key]);
+        }
+      }
+
+      window.addEventListener("keydown", onKey);
+      window.addEventListener("resize", drawMaze);
+
+      document.querySelectorAll(".maze-pad").forEach((btn) => {
+        btn.addEventListener("click", () => step(btn.dataset.dir));
+      });
+
+      drawMaze();
+
+      activeCleanup = () => {
+        window.removeEventListener("keydown", onKey);
+        window.removeEventListener("resize", drawMaze);
+      };
+    }
+
+    // =========================================================================
+    // SCREEN 4: BERLIN (5-photo Chronology + Kid Cudi Kiss Question)
+    // =========================================================================
+    function renderLevel4(root) {
+      const data = GAME_DATA.level4;
+
+      root.innerHTML = `
+        ${renderChapterBar("berlin")}
+        <section class="tattoo-card rounded-3xl p-5 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#b82954]">Глава IV</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Berlin</h2>
+          </div>
+
+          <!-- Part 1: Chronology Ordering (1..5) -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="font-display text-xl sm:text-2xl font-semibold text-[#f4efe6]">
+                ${data.timelineTitle}
+              </h3>
+              ${!state.l4TimelineDone ? `
+                <button id="resetBerlinOrder" type="button" class="text-xs uppercase tracking-wider text-[#b8b0a4] hover:text-[#f4efe6] underline">
+                  Сбросить порядок
+                </button>
+              ` : `
+                <span class="text-xs uppercase tracking-wider text-[#d2b4de]">Хронология собрана ✦</span>
+              `}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3" id="berlinCards">
+              ${data.photos.map((photo) => {
+                const chosenPos = state.l4OrderSelection.indexOf(photo.id);
+                const badgeNum = state.l4TimelineDone ? photo.order : (chosenPos !== -1 ? chosenPos + 1 : null);
+
+                return `
+                  <button
+                    type="button"
+                    data-photo-id="${photo.id}"
+                    ${state.l4TimelineDone ? "disabled" : ""}
+                    class="group relative rounded-2xl border ${badgeNum ? "border-[#a569bd] bg-[#5b2c6f]/25" : "border-[#f4efe6]/15 bg-[#0e0c14] hover:border-[#b82954]"} overflow-hidden text-left transition flex flex-col"
+                  >
+                    <div class="relative w-full aspect-[4/3] bg-[#09080d] overflow-hidden">
+                      <img
+                        src="${photo.imgSrc}"
+                        alt="${photo.title}"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      />
+                      <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-[#191424] to-[#0c0a11]">
+                        <span class="text-2xl mb-1">${photo.icon}</span>
+                        <span class="text-[10px] text-[#b8b0a4] break-all">${photo.imgSrc}</span>
+                      </div>
+
+                      ${badgeNum ? `
+                        <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#b82954] text-[#f4efe6] font-bold text-xs flex items-center justify-center shadow-lg border border-[#f4efe6]/40">
+                          ${badgeNum}
+                        </span>
+                      ` : ""}
+                    </div>
+                    <div class="p-2.5 text-xs font-medium text-[#f4efe6] leading-snug">
+                      ${photo.title}
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Part 2: Question about kissing under Kid Cudi (No point hints on buttons) -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6">
+            <p class="text-base sm:text-lg font-medium text-[#f4efe6] mb-4">
+              ${data.question}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="l4Options">
+              ${data.options.map((opt, idx) => {
+                let extra = "";
+                if (state.l4QuestionAnswered) {
+                  if (opt.correct) extra = "is-correct";
+                  else if (state.l4SelectedIdx === idx) extra = "is-wrong";
+                }
+                return `
+                  <button
+                    type="button"
+                    data-idx="${idx}"
+                    ${state.l4QuestionAnswered ? "disabled" : ""}
+                    class="btn-choice ${extra} text-left px-4 py-3.5 rounded-xl text-sm flex items-center justify-between gap-2"
+                  >
+                    <span>${opt.text}</span>
+                    ${state.l4QuestionAnswered && opt.correct ? '<span class="text-xs text-[#d2b4de] shrink-0">✦</span>' : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          ${(state.l4TimelineDone && state.l4QuestionAnswered) ? `
+            ${renderComicPanel(GAME_DATA.images.comic4Src, data.comicCaption, "Berlin")}
+            <div class="mt-6 flex justify-end">
+              <button id="toLevel5Btn" type="button" class="btn-tattoo-primary px-7 py-3.5 rounded-xl font-semibold w-full sm:w-auto">
+                Дальше: Future Plans →
+              </button>
+            </div>
+          ` : `
+            <p class="text-center text-xs text-[#b8b0a4] mt-5">
+              Нажимай на кадры по порядку (от 1 до 5) и ответь на вопрос про Kid Cudi.
+            </p>
+          `}
+        </section>
+      `;
+
+      // Bind chronology clicks
+      document.querySelectorAll("#berlinCards button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.l4TimelineDone) return;
+          const id = btn.dataset.photoId;
+          const existingIdx = state.l4OrderSelection.indexOf(id);
+          if (existingIdx !== -1) {
+            state.l4OrderSelection.splice(existingIdx, 1);
+          } else {
+            state.l4OrderSelection.push(id);
+          }
+
+          if (state.l4OrderSelection.length === data.photos.length) {
+            const expected = [...data.photos].sort((a, b) => a.order - b.order).map((p) => p.id);
+            const isMatch = expected.every((val, i) => val === state.l4OrderSelection[i]);
+            if (isMatch) {
+              state.l4TimelineDone = true;
+              addKarma(data.timelinePoints, "Точный порядок Берлина!");
+              checkLevel4Completion();
+            } else {
+              state.l4OrderSelection = [];
+              showToast("Порядок чуть перепутался — попробуй расставить заново!");
+            }
+          }
+          render();
+        });
+      });
+
+      const resetBtn = document.getElementById("resetBerlinOrder");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.l4OrderSelection = [];
+          render();
+        });
+      }
+
+      // Bind Kid Cudi question
+      document.querySelectorAll("#l4Options button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.l4QuestionAnswered) return;
+          const idx = Number(btn.dataset.idx);
+          const opt = data.options[idx];
+          state.l4QuestionAnswered = true;
+          state.l4SelectedIdx = idx;
+          addKarma(opt.points, opt.correct ? "Абсолютная правда!" : "Засчитано");
+          checkLevel4Completion();
+          render();
+        });
+      });
+
+      const nextBtn = document.getElementById("toLevel5Btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => navigate("level5"));
+      }
+    }
+
+    function checkLevel4Completion() {
+      if (state.l4TimelineDone && state.l4QuestionAnswered && !state.completedLevels.has("berlin")) {
+        state.completedLevels.add("berlin");
+        addKarma(GAME_DATA.level4.comicBonus, "Бонус главы Berlin");
+      }
+    }
+
+    // =========================================================================
+    // SCREEN 5: FUTURE PLANS (Optional Promises + 7-Sector Wheel of Fortune)
+    // =========================================================================
+    function renderLevel5(root) {
+      const data = GAME_DATA.level5;
+
+      root.innerHTML = `
+        ${renderChapterBar("future")}
+        <section class="tattoo-card rounded-3xl p-5 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#b82954]">Глава V</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Future Plans</h2>
+          </div>
+
+          <!-- Part 1: Optional Promises Checklist -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6 mb-6">
+            <h3 class="font-display text-2xl font-semibold text-[#f4efe6] mb-1">
+              Пакт обещаний
+            </h3>
+            <p class="text-xs sm:text-sm text-[#b8b0a4] mb-4">
+              ${data.promisesNote}
+            </p>
+
+            <div class="grid grid-cols-1 gap-2.5" id="promisesList">
+              ${data.promises.map((pr) => {
+                const checked = state.l5PromisesChecked.has(pr.id);
+                return `
+                  <button
+                    type="button"
+                    data-promise-id="${pr.id}"
+                    class="w-full text-left px-4 py-3 rounded-xl border ${checked ? "bg-[#5b2c6f]/30 border-[#a569bd]" : "bg-[#0e0c14] border-[#f4efe6]/15 hover:border-[#b82954]"} flex items-center justify-between gap-3 transition"
+                  >
+                    <span class="flex items-center gap-3 text-sm sm:text-base text-[#f4efe6]">
+                      <span class="w-5 h-5 rounded-md border ${checked ? "bg-[#b82954] border-[#f4efe6] text-[#f4efe6]" : "border-[#f4efe6]/30"} flex items-center justify-center text-xs shrink-0">
+                        ${checked ? "✓" : ""}
+                      </span>
+                      <span>${pr.text}</span>
+                    </span>
+                    <span class="text-xs font-semibold text-[#d2b4de] shrink-0">+${pr.points} КП</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Part 2: 7-Sector Wheel of Fortune -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6">
+            <div class="text-center mb-4">
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#f4efe6]">
+                Колесо будущих маршрутов
+              </h3>
+              <p class="text-xs sm:text-sm text-[#b8b0a4] mt-1">
+                Крути колесо, чтобы узнать следующий общий вектор
+              </p>
+            </div>
+
+            <div class="relative w-full max-w-[360px] mx-auto aspect-square my-4 flex items-center justify-center">
+              <!-- Top Pointer -->
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-2xl text-[#f4efe6] drop-shadow-[0_2px_6px_rgba(184,41,84,0.9)]">
+                ▼
+              </div>
+              <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <div class="text-center mt-4">
+              ${!state.l5WheelSpun ? `
+                <button id="spinWheelBtn" type="button" class="btn-tattoo-primary px-8 py-3.5 rounded-2xl font-semibold text-base">
+                  Крутить колесо фортуны ✦
+                </button>
+              ` : `
+                <div class="max-w-lg mx-auto p-4 rounded-2xl bg-[#1a1326] border border-[#b82954] text-center">
+                  <span class="text-[11px] uppercase tracking-[0.22em] text-[#b82954]">Выпал маршрут</span>
+                  <p class="font-display text-xl sm:text-2xl font-bold text-[#f4efe6] mt-1 leading-snug">
+                    ${state.l5WheelResult.fullLabel}
+                  </p>
+                  <p class="text-xs text-[#d2b4de] mt-1.5">Начислено +${state.l5WheelResult.points} карма-поинтов</p>
+                </div>
+              `}
+            </div>
+          </div>
+
+          ${state.l5WheelSpun ? `
+            ${renderComicPanel(GAME_DATA.images.comic5Src, data.comicCaption, "Future Plans")}
+            <div class="mt-6 flex justify-end">
+              <button id="toShopBtn" type="button" class="btn-tattoo-primary px-8 py-4 rounded-2xl font-semibold text-base w-full sm:w-auto">
+                Открыть Магазин подарков (Shop) →
+              </button>
+            </div>
+          ` : ""}
+        </section>
+      `;
+
+      // Bind optional promises
+      document.querySelectorAll("#promisesList button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.promiseId;
+          const pr = data.promises.find((p) => p.id === id);
+          if (!pr) return;
+          if (state.l5PromisesChecked.has(id)) {
+            state.l5PromisesChecked.delete(id);
+            state.karma = Math.max(0, state.karma - pr.points);
+            updateHud();
+          } else {
+            state.l5PromisesChecked.add(id);
+            addKarma(pr.points, "Обещание принято");
+          }
+          render();
+        });
+      });
+
+      setupFortuneWheel();
+
+      const shopBtn = document.getElementById("toShopBtn");
+      if (shopBtn) {
+        shopBtn.addEventListener("click", () => navigate("shop"));
+      }
+    }
+
+    function setupFortuneWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const spinBtn = document.getElementById("spinWheelBtn");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const sectors = GAME_DATA.level5.wheelSectors;
+      const n = sectors.length;
+      const arc = (Math.PI * 2) / n;
+
+      function wrapLines(text, maxWidth, font) {
+        ctx.font = font;
+        const words = text.split(" ");
+        const lines = [];
+        let current = "";
+        for (const word of words) {
+          const test = current ? `${current} ${word}` : word;
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function drawWheel(rotationAngle) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        const size = rect.width;
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = size / 2 - 8;
+
+        ctx.clearRect(0, 0, size, size);
+
+        // Outer ornamental ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(244, 239, 230, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        for (let i = 0; i < n; i++) {
+          const start = rotationAngle + i * arc;
+          const end = start + arc;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, start, end);
+          ctx.closePath();
+          ctx.fillStyle = sectors[i].color;
+          ctx.fill();
+
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "rgba(244, 239, 230, 0.28)";
+          ctx.stroke();
+
+          // Draw wrapped readable text along the sector
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(start + arc / 2);
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#f4efe6";
+
+          const isLong = sectors[i].fullLabel.length > 26;
+          const fontSpec = isLong ? "600 10.5px Inter, sans-serif" : "600 11.5px Inter, sans-serif";
+          const maxTextW = radius * 0.66;
+          const lines = wrapLines(sectors[i].fullLabel, maxTextW, fontSpec);
+          const lineHeight = isLong ? 12 : 13.5;
+          const totalH = (lines.length - 1) * lineHeight;
+
+          lines.forEach((line, li) => {
+            ctx.fillText(line, radius - 14, -totalH / 2 + li * lineHeight);
+          });
+
+          ctx.restore();
+        }
+
+        // Center cap
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.fillStyle = "#0e0c14";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#b82954";
+        ctx.stroke();
+
+        ctx.fillStyle = "#f4efe6";
+        ctx.font = "14px serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("✦", cx, cy);
+
+        ctx.restore();
+      }
+
+      drawWheel(state.l5WheelAngle);
+      window.addEventListener("resize", () => drawWheel(state.l5WheelAngle));
+
+      let spinning = false;
+      if (spinBtn) {
+        spinBtn.addEventListener("click", () => {
+          if (spinning || state.l5WheelSpun) return;
+          spinning = true;
+          spinBtn.disabled = true;
+
+          // Target the Europe pet-watching sector (index 3) or weighted high-reward sector so user experiences the full message
+          const targetIndex = 3;
+          const pointerAngle = -Math.PI / 2; // Top pointer
+          const sectorCenterOffset = targetIndex * arc + arc / 2;
+          const extraSpins = 5 * Math.PI * 2;
+          const finalAngle = extraSpins + (pointerAngle - sectorCenterOffset);
+
+          const startAngle = state.l5WheelAngle;
+          const duration = 4200;
+          const startTime = performance.now();
+
+          function animateSpin(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - t, 3);
+            state.l5WheelAngle = startAngle + (finalAngle - startAngle) * eased;
+            drawWheel(state.l5WheelAngle);
+
+            if (t < 1) {
+              requestAnimationFrame(animateSpin);
+            } else {
+              spinning = false;
+              state.l5WheelSpun = true;
+              state.l5WheelResult = sectors[targetIndex];
+              if (!state.completedLevels.has("future")) {
+                state.completedLevels.add("future");
+                addKarma(
+                  state.l5WheelResult.points + GAME_DATA.level5.comicBonus,
+                  `Выпало: ${state.l5WheelResult.shortLabel}`
+                );
+              }
+              render();
+            }
+          }
+
+          requestAnimationFrame(animateSpin);
+        });
+      }
+    }
+
+    // =========================================================================
+    // SCREEN 6: SHOP (Redeem Karma Points + Personalized Certificate)
+    // =========================================================================
+    function renderShop(root) {
+      const shop = GAME_DATA.shop;
+      const spent = state.cart.reduce((sum, item) => sum + item.price, 0);
+      const balance = state.karma - spent;
+
+      const filteredItems = state.shopFilter === "all"
+        ? shop.items
+        : shop.items.filter((i) => i.category === state.shopFilter);
+
+      root.innerHTML = `
+        <section class="tattoo-card rounded-3xl p-5 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#b82954]">Финал · Награды</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold mt-1">Магазин подарков</h2>
+            <p class="text-sm text-[#b8b0a4] mt-2">
+              Доступный баланс: <strong class="text-[#f4efe6] text-base">${balance} КП</strong>
+              <span class="text-xs text-[#b8b0a4]">(всего заработано ${state.karma} КП)</span>
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-6" id="shopTabs">
+            ${shop.categories.map((cat) => `
+              <button
+                type="button"
+                data-cat="${cat.id}"
+                class="pill-chapter px-4 py-2 rounded-full text-xs uppercase tracking-wider ${state.shopFilter === cat.id ? "active" : ""}"
+              >
+                ${cat.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Items Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8" id="shopGrid">
+            ${filteredItems.map((item) => {
+              const inCartCount = state.cart.filter((c) => c.id === item.id).length;
+              const canAfford = balance >= item.price;
+
+              return `
+                <div class="tattoo-frame rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#8b1e3f]/30 text-[#e5989b] border border-[#b82954]/40">
+                        ${item.badge}
+                      </span>
+                      <span class="text-sm font-bold text-[#f4efe6]">${item.price} КП</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-[#f4efe6]">${item.title}</h3>
+                    <p class="text-xs sm:text-sm text-[#b8b0a4] mt-1">${item.desc}</p>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#f4efe6]/10">
+                    ${inCartCount > 0 ? `
+                      <span class="text-xs text-[#d2b4de]">В корзине: ${inCartCount}</span>
+                      <div class="flex items-center gap-2">
+                        <button type="button" data-remove="${item.id}" class="px-3 py-1.5 rounded-lg border border-[#f4efe6]/20 text-xs hover:border-[#b82954]">
+                          Убрать
+                        </button>
+                        <button type="button" data-add="${item.id}" ${!canAfford ? "disabled" : ""} class="btn-tattoo-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold">
+                          + Ещё
+                        </button>
+                      </div>
+                    ` : `
+                      <span class="text-xs text-[#b8b0a4]">${canAfford ? "Доступно к выбору" : "Не хватает КП"}</span>
+                      <button type="button" data-add="${item.id}" ${!canAfford ? "disabled" : ""} class="btn-tattoo-primary px-4 py-2 rounded-xl text-xs font-semibold">
+                        Выбрать
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Cart & Gift Certificate -->
+          <div class="tattoo-frame rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="font-display text-2xl font-bold text-[#f4efe6]">Твой подарочный сертификат</h3>
+              <span class="text-xs text-[#b8b0a4]">Выбрано позиций: ${state.cart.length}</span>
+            </div>
+
+            ${state.cart.length === 0 ? `
+              <p class="text-sm text-[#b8b0a4] py-4 text-center">
+                Выбери подарки и купоны выше, чтобы сформировать именной сертификат на день рождения.
+              </p>
+            ` : `
+              <ul class="space-y-2 mb-5">
+                ${state.cart.map((item, idx) => `
+                  <li class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#0e0c14] border border-[#f4efe6]/10 text-sm">
+                    <span>✦ ${item.title}</span>
+                    <div class="flex items-center gap-3">
+                      <span class="text-xs text-[#b8b0a4]">${item.price} КП</span>
+                      <button type="button" data-remove-idx="${idx}" class="text-xs text-[#b82954] hover:underline">✕</button>
+                    </div>
+                  </li>
+                `).join("")}
+              </ul>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#f4efe6]/15">
+                <div class="text-xs text-[#b8b0a4]">
+                  Потрачено: <strong class="text-[#f4efe6]">${spent} КП</strong> · Остаток: <strong class="text-[#f4efe6]">${balance} КП</strong>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                  <button id="issueCertBtn" type="button" class="btn-tattoo-primary px-6 py-3 rounded-xl text-sm font-semibold flex-1 sm:flex-initial">
+                    Оформить сертификат ✦
+                  </button>
+                  <button id="copyCertBtn" type="button" class="px-4 py-3 rounded-xl border border-[#f4efe6]/25 text-xs uppercase tracking-wider text-[#f4efe6] hover:border-[#b82954] flex-1 sm:flex-initial">
+                    Скопировать список
+                  </button>
+                </div>
+              </div>
+            `}
+
+            ${state.certificateIssued && state.cart.length > 0 ? `
+              <div class="mt-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#1d1429] via-[#120f1a] to-[#26111c] border border-[#b82954] text-center">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-[#b82954]">Официальный сертификат · Happy Birthday, Ilya</span>
+                <h4 class="font-display text-2xl sm:text-3xl font-bold text-[#f4efe6] mt-2">
+                  Подарки и купоны Ильи активированы
+                </h4>
+                <p class="text-xs sm:text-sm text-[#b8b0a4] mt-2 max-w-md mx-auto">
+                  Сделай скриншот этого сертификата или нажми «Скопировать список» и отправь его мне для исполнения.
+                </p>
+                <div class="mt-4 inline-block text-left text-xs sm:text-sm text-[#f4efe6] bg-[#09080d]/70 px-4 py-3 rounded-xl border border-[#f4efe6]/15">
+                  ${state.cart.map((c, i) => `<div>${i + 1}. ${c.title} (${c.price} КП)</div>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+
+      // Bind category tabs
+      document.querySelectorAll("#shopTabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.shopFilter = btn.dataset.cat;
+          render();
+        });
+      });
+
+      // Bind add / remove
+      document.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = shop.items.find((i) => i.id === btn.dataset.add);
+          if (!item) return;
+          const currentSpent = state.cart.reduce((s, x) => s + x.price, 0);
+          if (state.karma - currentSpent >= item.price) {
+            state.cart.push(item);
+            state.certificateIssued = false;
+            showToast(`Добавлено: ${item.title}`);
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = state.cart.findIndex((i) => i.id === btn.dataset.remove);
+          if (idx !== -1) {
+            state.cart.splice(idx, 1);
+            state.certificateIssued = false;
+            render();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-remove-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.removeIdx);
+          state.cart.splice(idx, 1);
+          state.certificateIssued = false;
+          render();
+        });
+      });
+
+      const issueBtn = document.getElementById("issueCertBtn");
+      if (issueBtn) {
+        issueBtn.addEventListener("click", () => {
+          state.certificateIssued = true;
+          showToast("Сертификат оформлен! Сделай скрин или скопируй список ✦");
+          render();
+        });
+      }
+
+      const copyBtn = document.getElementById("copyCertBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const textLines = [
+            "✦ HAPPY BIRTHDAY, ILYA — СЕРТИФИКАТ ПОДАРКОВ ✦",
+            ...state.cart.map((c, i) => `${i + 1}. ${c.title} — ${c.price} КП`),
+            `Итого потрачено: ${spent} КП (остаток: ${balance} КП)`
+          ].join("\n");
+
+          const ta = document.createElement("textarea");
+          ta.value = textLines;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("Список подарков скопирован в буфер обмена!");
+          } catch (err) {
+            showToast("Не удалось скопировать автоматически — сделай скриншот экрана.");
+          }
+          document.body.removeChild(ta);
+        });
+      }
+    }
+
+    // =========================================================================
+    // ROOT ROUTER & INIT
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("appRoot");
+      if (!root) return;
+
+      switch (state.screen) {
+        case "welcome":
+          renderWelcome(root);
+          break;
+        case "level1":
+          renderLevel1(root);
+          break;
+        case "level2":
+          renderLevel2(root);
+          break;
+        case "level3":
+          renderLevel3(root);
+          break;
+        case "level4":
+          renderLevel4(root);
+          break;
+        case "level5":
+          renderLevel5(root);
+          break;
+        case "shop":
+          renderShop(root);
+          break;
+        default:
+          renderWelcome(root);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("hudHomeBtn").addEventListener("click", () => navigate("welcome"));
+      updateHud();
+      render();
+    });
+  </script>
+</body>
+</html>
