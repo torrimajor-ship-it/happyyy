@@ -285,23 +285,24 @@
           }
         ],
         // Сбор 5 нужных предметов среди множества разных иконок (без текстовой подсказки списка внизу)
-        itemsTitle: "Собери 5 предметов",
+        itemsTitle: "Собери 7 предметов чтобы сделать пребывание на Подоле уютнее",
         itemsPointsEach: 30,
         allItems: [
           { id: "balance", name: "Балансборд", icon: "🛹", target: true },
-          { id: "book", name: "Книга", icon: "📖", target: true },
           { id: "food", name: "Еда", icon: "🍐", target: true },
-          { id: "tea", name: "Чай", icon: "🍵", target: true },
-          { id: "ropes", name: "Верёвки для шибари", icon: "🪢", target: true },
           { id: "umbrella", name: "Зонт", icon: "☂️", target: false },
           { id: "hammer", name: "Молоток", icon: "🔨", target: false },
           { id: "alarm", name: "Будильник", icon: "⏰", target: false },
-          { id: "camera_old", name: "Камера", icon: "📷", target: false },
+          { id: "camera_old", name: "Камера", icon: "📷", target: true },
           { id: "cactus", name: "Кактус", icon: "🌵", target: false },
+          { id: "mushroom", name: "Гриб", icon: "🍄", target: true },
           { id: "headphones", name: "Наушники", icon: "🎧", target: false },
           { id: "key", name: "Ключ", icon: "🗝️", target: false },
+          { id: "ropes", name: "Верёвки", icon: "🪢", target: true },
           { id: "guitar", name: "Гитара", icon: "🎸", target: false },
           { id: "compass", name: "Компас", icon: "🧭", target: false },
+          { id: "book", name: "Книга", icon: "📖", target: true },
+          { id: "tea", name: "Чай", icon: "🍵", target: true },
           { id: "candle", name: "Свеча", icon: "🕯️", target: false },
           { id: "scissors", name: "Ножницы", icon: "✂️", target: false }
         ],
@@ -1101,14 +1102,14 @@
             `}
           </div>
 
-          <!-- Part 2: Collect 5 Items (Many scattered icons, NO text list underneath) -->
+          <!-- Part 2: Collect 7 Items (Many scattered icons, NO text list underneath) -->
           <div class="tattoo-frame rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between gap-2 mb-4">
               <h3 class="font-display text-2xl font-semibold text-[#f4efe6]">
                 ${data.itemsTitle}
               </h3>
               <span class="px-3 py-1 rounded-full bg-[#0b0910] border border-[#f4efe6]/15 text-xs sm:text-sm font-semibold">
-                Найдено: <span class="text-[#b82954]">${state.l2FoundIds.size}</span> / 5
+                Найдено: <span class="text-[#b82954]">${state.l2FoundIds.size}</span> / 7
               </span>
             </div>
 
