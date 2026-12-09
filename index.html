@@ -374,9 +374,9 @@
       shop: {
         categories: [
           { id: "all", label: "Все лоты" },
-          { id: "main", label: "Главные награды" },
-          { id: "material", label: "Материальные подарки" },
-          { id: "coupons", label: "Чувственные купоны" }
+          { id: "main", label: "Самое вкусное" },
+          { id: "material", label: "Подарочки" },
+          { id: "coupons", label: "Купоны" }
         ],
         items: [
           {
@@ -385,7 +385,7 @@
             title: "Билет в Дананг",
             desc: "Билет навстречу океану, солнцу и новым приключениям.",
             price: 900,
-            badge: "Главный лот"
+      
           },
           {
             id: "dji_osmo",
@@ -393,7 +393,7 @@
             title: "Камера DJI Osmo Pocket",
             desc: "Компактная камера для съёмки наших путешествий и видео в разных городах.",
             price: 900,
-            badge: "Главный лот"
+       
           },
           {
             id: "dr_martens",
@@ -406,48 +406,44 @@
           {
             id: "perfume",
             category: "material",
-            title: "Нишевый парфюм",
-            desc: "Аромат, который будет напоминать о наших вечерах.",
-            price: 260,
-            badge: "Аромат"
+            title: "Парфюм",
+            price: 300,
+    
           },
           {
-            id: "urban_outfitters",
+            id: "port aventura",
             category: "material",
-            title: "Шоппинг в Urban Outfitters",
-            desc: "Выбор вещей и деталей под твоё настроение.",
-            price: 300,
-            badge: "Гардероб"
+            title: "Поездка в испанский Диснейленд",
+            price: 400,
+           
           },
           {
             id: "silver_jewelry",
             category: "material",
-            title: "Серебряные украшения",
-            desc: "Акцентное серебро в тату-эстетике.",
+            title: "Серебряные сережки",
             price: 220,
-            badge: "Аксессуар"
           },
           {
             id: "bali_custom",
             category: "material",
-            title: "Кастомные изделия с Бали",
-            desc: "Авторские вещи с островным вайбом.",
+            title: "Авторское украшение сделанное мной",
+
             price: 250,
-            badge: "Спецзаказ"
+        
           },
           {
             id: "shibari_session",
             category: "coupons",
             title: "Шибари-сессия",
-            desc: "Красивый, медленный и чувственный вечер с верёвками.",
+            desc: "Вечер с верёвками.",
             price: 30,
             badge: "Купон"
           },
           {
             id: "oil_massage",
             category: "coupons",
-            title: "Массаж с тёплым маслом",
-            desc: "Полное расслабление от кончиков пальцев до плеч.",
+            title: "Массаж с маслом",
+        
             price: 25,
             badge: "Купон"
           },
@@ -463,14 +459,14 @@
             id: "breakfast_bed",
             category: "coupons",
             title: "Завтрак в постель",
-            desc: "Утренний кофе и вкусный завтрак без необходимости вставать.",
-            price: 15,
+            desc: "Вкусный завтрак без необходимости вставать.",
+            price: 25,
             badge: "Купон"
           },
           {
             id: "night_wish",
             category: "coupons",
-            title: "Купон на любое ночное желание",
+            title: "Купон на любое желание",
             desc: "Активируется в любой момент без лишних вопросов.",
             price: 30,
             badge: "Купон"
@@ -1962,7 +1958,7 @@
 
             ${state.cart.length === 0 ? `
               <p class="text-sm text-[#b8b0a4] py-4 text-center">
-                Выбери подарки и купоны выше, чтобы сформировать именной сертификат на день рождения.
+                Выбери призы выше, чтобы сформировать сертификат
               </p>
             ` : `
               <ul class="space-y-2 mb-5">
