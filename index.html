@@ -1147,7 +1147,7 @@
             </div>
           ` : `
             <p class="text-center text-xs text-[#b8b0a4] mt-5">
-              Проберись на крышу и найди все 5 нужных предметов среди вещей, чтобы открыть комикс-кадр.
+              Проберись на крышу и найди все 8 нужных предметов среди вещей, чтобы открыть комикс-кадр.
             </p>
           `}
         </section>
@@ -1184,7 +1184,7 @@
           if (item.target) {
             state.l2FoundIds.add(id);
             addKarma(data.itemsPointsEach, `Найдено: ${item.name}`);
-            if (state.l2FoundIds.size === 5) {
+            if (state.l2FoundIds.size === 8) {
               state.l2ItemsDone = true;
               checkLevel2Completion();
             }
